@@ -35,7 +35,29 @@ class Board {
   /// [start] est un index global (0 à 11). Le trou doit être non vide ;
   /// c'est Game qui vérifie cette condition avant d'appeler cette méthode.
   int sow(int start) {
-    throw UnimplementedError('sow sera implémenté par Mario');
+    // 1. Je lis le nombre de graines du trou de départ.
+    int seeds = holes[start];
+
+    // 2. Je vide ce trou.
+    holes[start] = 0;
+
+    // 3. Je me place sur le trou de départ.
+    int index = start;
+
+    // 4. Tant qu'il me reste des graines en main...
+    while (seeds > 0) {
+      // 4a. Je passe au trou suivant. Après 11, je reviens à 0.
+      index = (index + 1) % holeCount;
+
+      // 4b. Je dépose une graine dans ce trou.
+      holes[index] = holes[index] + 1;
+
+      // 4c. J'ai une graine de moins en main.
+      seeds = seeds - 1;
+    }
+
+    // 5. Je rends le numéro du dernier trou où j'ai déposé.
+    return index;
   }
 
   /// Copie profonde du plateau, pour simuler un coup sans le modifier.
